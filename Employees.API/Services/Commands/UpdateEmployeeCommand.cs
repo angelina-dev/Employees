@@ -3,7 +3,7 @@ using Employees.Services;
 
 namespace Employees.UI.Services.Commands;
 
-internal class UpdateEmployeeCommand(IEmployeeService employeeService) : CommandBase(employeeService)
+internal class UpdateEmployeeCommand(IEmployeeService employeeService) : EmployeeCommandBase(employeeService)
 {
     public override async Task Execute()
     {

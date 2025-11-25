@@ -2,7 +2,7 @@
 
 namespace Employees.UI.Services.Commands;
 
-internal class DisplayHighPaidEmployeesCountCommand(IEmployeeService employeeService) : CommandBase(employeeService)
+internal class DisplayHighPaidEmployeesCountCommand(IEmployeeService employeeService) : EmployeeCommandBase(employeeService)
 {
     public override async Task Execute()
     {

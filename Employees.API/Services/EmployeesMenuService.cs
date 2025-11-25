@@ -16,7 +16,7 @@ internal class EmployeesMenuService(IEmployeeService employeeService) : IEmploye
         Console.WriteLine("6 - Выйти из приложения.");
 
         var enteredText = Console.ReadLine();
-        CommandBase command = null;
+        EmployeeCommandBase command = null;
         switch (enteredText)
         {
             case "1": command = new AddNewEmployeeCommand(employeeService); break;

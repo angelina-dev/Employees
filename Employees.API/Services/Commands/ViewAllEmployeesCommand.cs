@@ -2,7 +2,7 @@
 
 namespace Employees.UI.Services.Commands;
 
-internal class ViewAllEmployeesCommand(IEmployeeService employeeService) : CommandBase(employeeService)
+internal class ViewAllEmployeesCommand(IEmployeeService employeeService) : EmployeeCommandBase(employeeService)
 {
     public override async Task Execute()
     {

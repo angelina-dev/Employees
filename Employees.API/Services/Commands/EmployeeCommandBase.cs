@@ -2,7 +2,7 @@
 
 namespace Employees.UI.Services.Commands;
 
-abstract internal class CommandBase(IEmployeeService employeeService)
+abstract internal class EmployeeCommandBase(IEmployeeService employeeService)
 {
     protected readonly IEmployeeService _employeeService = employeeService;
 

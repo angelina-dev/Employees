@@ -2,7 +2,7 @@
 
 namespace Employees.UI.Services.Commands;
 
-internal class DeleteEmployeeCommand(IEmployeeService employeeService) : CommandBase(employeeService)
+internal class DeleteEmployeeCommand(IEmployeeService employeeService) : EmployeeCommandBase(employeeService)
 {
     public override async Task Execute()
     {
