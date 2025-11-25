@@ -1,12 +1,10 @@
 ﻿using Employees.Services;
+using Employees.UI.Services.Commands;
 
 namespace Employees.UI.Services;
 
-internal class EmployeesMenuService : IEmployeesMenuService
+internal class EmployeesMenuService(IEmployeeService employeeService) : IEmployeesMenuService
 {
-    private readonly IEmployeeInputService _inputService = new EmployeeInputService();
-    private readonly IEmployeeService _employeeService = new EmployeeService();
-
     public async Task<bool> ShowMenu()
     {
         Console.WriteLine("Пожалуйста, выберите пункт меню (1 - 6):");
@@ -18,59 +16,21 @@ internal class EmployeesMenuService : IEmployeesMenuService
         Console.WriteLine("6 - Выйти из приложения.");
 
         var enteredText = Console.ReadLine();
+        CommandBase command = null;
         switch (enteredText)
         {
-            case "1": await AddNewEmployee(); break;
-            case "2": await ViewAllEmployees(); break;
-            case "3": await UpdateEmployee(); break;
-            case "4": await DeleteEmployee(); break;
-            case "5": await DisplayHighPaidEmployeesCount(); break;
+            case "1": command = new AddNewEmployeeCommand(employeeService); break;
+            case "2": command = new ViewAllEmployeesCommand(employeeService); break;
+            case "3": command = new UpdateEmployeeCommand(employeeService); break;
+            case "4": command = new DeleteEmployeeCommand(employeeService); break;
+            case "5": command = new DisplayHighPaidEmployeesCountCommand(employeeService); break;
             case "6": return false;
             default: Console.WriteLine("Неожиданный текст!"); break;
         }
 
+        await command?.Execute();
         Console.WriteLine();
 
         return true;
-    }
-
-    private async Task AddNewEmployee()
-    {
-        var employee = _inputService.InputEmployee();
-        await _employeeService.CreateEmployee(employee);
-    }
-
-    private async Task ViewAllEmployees()
-    {
-        var employees = await _employeeService.GetEmployees();
-        if (employees == null || employees.Count == 0)
-        {
-            Console.WriteLine("Сотрудников нет");
-            return;
-        }
-
-        foreach (var employee in employees)
-        {
-            Console.WriteLine(employee);
-        }
-    }
-
-    private async Task UpdateEmployee()
-    {
-        var id = _inputService.GetEmployeeId();
-        var field = _inputService.InputEmployeeField();
-        await _employeeService.UpdateEmployee(id, field);
-    }
-
-    private async Task DeleteEmployee()
-    {
-        var id = _inputService.GetEmployeeId();
-        await _employeeService.DeleteEmployee(id);
-    }
-
-    private async Task DisplayHighPaidEmployeesCount()
-    {
-        var count = await _employeeService.GetHighPaidEmployeesCount();
-        Console.WriteLine(count);
     }
 }

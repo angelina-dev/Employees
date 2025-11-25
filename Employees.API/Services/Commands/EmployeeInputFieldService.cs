@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Employees.UI.Services;
+namespace Employees.UI.Services.Commands;
 
 internal static class EmployeeInputFieldService
 {
@@ -10,7 +10,7 @@ internal static class EmployeeInputFieldService
     private const byte MaxLastNameLength = 50;
     private const byte MaxEmailLength = 100;
     private const byte MaxSalaryLength = 10;
-    private static readonly Regex EmailRegex = new Regex(@"^\S+@\S+$", RegexOptions.Compiled);
+    private static readonly Regex EmailRegex = new (@"^\S+@\S+$", RegexOptions.Compiled);
 
     public static string InputFirstName()
     {
@@ -80,5 +80,17 @@ internal static class EmployeeInputFieldService
         }
 
         return Convert.ToDecimal(salary);
+    }
+
+    public static int InputEmployeeId()
+    {
+        Console.WriteLine("Введите id сотрудника");
+        var id = Console.ReadLine();
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            throw new EmployeeValidationException("id сотрудника не должно быть пустое");
+        }
+
+        return Convert.ToInt32(id);
     }
 }

@@ -10,6 +10,6 @@ public class Employee
     public decimal Salary { get; set; } 
 
     public override string ToString() =>
-        $"EmployeeId: {EmployeeId}, FirstName: {FirstName}, LastName: {LastName}, Email: {Email}, " +
-        $"DateOfBirth: {DateOfBirth.ToString("dd.MM.yyyy")}, Salary: {Salary}";
+        $"id: {EmployeeId}, имя: {FirstName}, фамилия: {LastName}, e-mail: {Email}, " +
+        $"дата рождения: {DateOfBirth.ToString("dd.MM.yyyy")}, зарплата: {Salary}";
 }

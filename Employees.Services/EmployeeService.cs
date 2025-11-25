@@ -4,7 +4,7 @@ using Employees.Models;
 
 namespace Employees.Services;
 
-public class EmployeeService: IEmployeeService
+public class EmployeeService : IEmployeeService
 {
     private static readonly string ConnectionString = "Server=localhost;Database=EmployeeDB;Integrated Security=True;Trusted_Connection=True;TrustServerCertificate=True;";
     
